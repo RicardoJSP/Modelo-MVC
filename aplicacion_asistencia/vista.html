@@ -1,0 +1,165 @@
+  <!-- El Proposito de este archivo, es que el usuario rellene los formularios correspondientes
+   o interactue con las opciones del menu. Este espacio se considera "VISTA" en el modelo MVC. -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Asistencias XYZ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .formulario {
+            background: #e0dddd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1> Sistema de Asistencias XYZ</h1>
+
+    <!-- En este bloque registramos la entrada -->
+    <div class="formulario">
+        <h2> Registrar Entrada</h2>
+        <form action="controlador.php" method="POST">
+            <input type="hidden" name="accion" value="registrar_entrada">
+            
+            <label>Identificación:</label>
+            <input type="text" name="identificacion" required>
+            
+            <button type="submit">Registrar Entrada</button>
+        </form>
+    </div>
+
+    <!-- En este bloque registramos la salida -->
+    <div class="formulario">
+        <h2> Registrar Salida</h2>
+        <form action="controlador.php" method="POST">
+            <input type="hidden" name="accion" value="registrar_salida">
+            
+            <label>Identificación:</label>
+            <input type="text" name="identificacion" required>
+            
+            <button type="submit">Registrar Salida</button>
+        </form>
+    </div>
+
+    <!-- En este espacio registramos a un empleado nuevo -->
+    <div class="formulario">
+        <h2> Nuevo Empleado</h2>
+        <form action="controlador.php" method="POST">
+            <input type="hidden" name="accion" value="nuevo_empleado">
+            
+            <label>Nombre:</label>
+            <input type="text" name="nombre" required>
+            
+            <label>Apellido:</label>
+            <input type="text" name="apellido" required>
+            
+            <label>Identificación:</label>
+            <input type="text" name="identificacion" required>
+            
+            <button type="submit">Registrar Empleado</button>
+        </form>
+    </div>
+
+    <div class="formulario">
+        <h2> Editar empleado </h2>
+        <form action="controlador.php" method="POST">
+            <input type="hidden" name="accion" value="editar_empleado">
+            
+            <label>ID Empleado:</label>
+            <input type="text" name="id_empleado" required>
+
+              <label>Nuevo nombre:</label>
+            <input type="text" name="nuevo_nombre" required>
+
+              <label>Nuevo apellido:</label>
+            <input type="text" name="nuevo_apellido" required>
+
+              <label>Nueva identificacion:</label>
+            <input type="text" name="nueva_identificacion" required>
+            
+            <button type="submit">Editar empleado</button>
+        </form>
+    </div>
+
+    <!-- En este bloque revisamos las asistencias -->
+    <div class="formulario">
+        <h2> Ver Asistencias</h2>
+        <form action="controlador.php" method="POST">
+            <input type="hidden" name="accion" value="ver_asistencias">
+            
+            <label>ID Empleado:</label>
+            <input type="number" name="id_empleado" required>
+            
+            <button type="submit">Ver Asistencias</button>
+        </form>
+    </div>
+
+    <!-- A continuación, generamos un informe de asistencia, con fecha inicio y fecha final,
+     usamos input de tipo date para generar calendario: -->
+
+     <div class="formulario">
+        <h2>Generar Informe</h2>
+        <form action="controlador.php" method="POST">
+            <input type="hidden" name="accion" value="generar_informe">
+            
+            <label>Fecha Inicio:</label>
+            <input type="date" name="fecha_inicio" required>
+            
+            <label>Fecha Fin:</label>
+            <input type="date" name="fecha_fin" required>
+            
+            <button type="submit">Generar Informe</button>
+        </form>
+    </div>
+
+    <!-- Eliminar Empleado -->
+    <div class="formulario">
+        <h2> Eliminar Empleado</h2>
+        <form action="controlador.php" method="POST">
+            <input type="hidden" name="accion" value="eliminar_empleado">
+            
+            <label>ID Empleado:</label>
+            <input type="number" name="id_empleado" required>
+            
+            <button type="submit">Eliminar Empleado</button>
+        </form>
+    </div>
+
+</body>
+</html>
